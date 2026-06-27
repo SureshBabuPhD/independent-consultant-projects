@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Parasuraman Suresh Babu — Independent Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g:       #1e2d3d;
+  --g2:      #2d3f52;
+  --teal:    #0a7c6e;
+  --teal-lt: #e6f4f2;
+  --amber:   #d97706;
+  --rule:    #e2e8f0;
+  --mute:    #64748b;
+  --page:    #ffffff;
+  --sage:    #f0f9f7;
+  --fd: 'DM Serif Display', Georgia, serif;
+  --fb: 'DM Sans', system-ui, sans-serif;
+  --fm: 'Courier New', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--page);color:var(--g);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+.id-bar{
+  background:var(--g);padding:0 48px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;border-bottom:3px solid var(--teal);
+}
+.id-logo{font-family:var(--fd);font-size:19px;color:#fff;letter-spacing:.02em}
+.id-logo span{color:var(--teal);font-style:italic}
+.id-nav{display:flex;gap:24px;list-style:none}
+.id-nav a{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .15s}
+.id-nav a:hover{color:#fff}
+
+/* HERO */
+.hero{
+  padding:80px 48px 72px;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  border-bottom:1px solid var(--rule);max-width:1200px;margin:0 auto;
+}
+.hero-eyebrow{
+  font-family:var(--fm);font-size:11px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--teal);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';display:inline-block;width:28px;height:2px;background:var(--teal)}
+.hero h1{font-family:var(--fd);font-size:clamp(30px,4.5vw,50px);font-weight:400;line-height:1.1;color:var(--g);margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero-desc{font-size:14.5px;color:var(--mute);max-width:500px;line-height:1.8;margin-bottom:28px}
+.gig-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--amber);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 18px;border-radius:4px;margin-bottom:24px;
+}
+.gig-badge::before{content:'⚡';font-size:14px}
+.hero-creds{display:flex;flex-wrap:wrap;gap:8px}
+.cred-pill{font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:20px;border:1.5px solid var(--rule);color:var(--g2)}
+.cred-pill.hi{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* HERO RIGHT */
+.hero-right{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--sage);border-radius:16px;padding:48px 32px;
+  border:1px solid #d1ede9;position:relative;overflow:hidden;
+}
+.hero-right::before{
+  content:'';position:absolute;bottom:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(10,124,110,.1) 0%,transparent 70%);
+}
+.year-display{
+  font-family:var(--fd);font-size:clamp(48px,8vw,84px);
+  line-height:1;color:var(--g);letter-spacing:-.02em;
+}
+.year-display .arrow{color:var(--teal);margin:0 8px;font-style:normal}
+.year-display .now{color:var(--amber);font-style:italic}
+.year-sub{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.year-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;width:100%}
+.ys-item{text-align:center;padding:14px 10px;background:#fff;border-radius:10px;border:1px solid var(--rule)}
+.ys-n{font-family:var(--fd);font-size:26px;color:var(--teal);line-height:1}
+.ys-l{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+
+/* VALUE PROP STRIP */
+.value-strip{
+  background:var(--g);padding:36px 48px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+}
+.vp-item{padding:24px 28px;border-right:1px solid rgba(255,255,255,.08)}
+.vp-item:last-child{border-right:none}
+.vp-icon{font-size:22px;margin-bottom:10px;display:block}
+.vp-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:6px}
+.vp-desc{font-size:12px;color:rgba(255,255,255,.5);line-height:1.55}
+
+/* SECTION */
+.section{max-width:1200px;margin:0 auto;padding:64px 48px;border-bottom:1px solid var(--rule)}
+.section.sage{background:var(--sage)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.sec-title{font-family:var(--fd);font-size:clamp(20px,2.5vw,30px);font-weight:400;color:var(--g)}
+.sec-rule{flex:1;height:1px;background:var(--rule);margin-left:8px}
+.sec-note{font-size:11px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+
+/* HIGHLIGHTS */
+.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hl-card{border-radius:12px;padding:28px 24px;position:relative;overflow:hidden}
+.hl-card::after{content:'';position:absolute;bottom:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hl-icon{font-size:28px;margin-bottom:12px;display:block;line-height:1}
+.hl-num{font-family:var(--fd);font-size:40px;color:#fff;line-height:1;margin-bottom:6px}
+.hl-label{font-size:13px;font-weight:600;color:rgba(255,255,255,.88);margin-bottom:6px}
+.hl-detail{font-size:12px;color:rgba(255,255,255,.58);line-height:1.55}
+
+/* CLIENT LOGOS BAND */
+.clients-band{
+  padding:32px 48px;background:var(--sage);border-bottom:1px solid var(--rule);
+  max-width:100%;
+}
+.clients-label{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:18px;text-align:center}
+.clients-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.client-chip{
+  font-size:12px;font-weight:600;padding:7px 16px;border-radius:4px;
+  border:1.5px solid var(--rule);background:#fff;color:var(--g2);
+  letter-spacing:.03em;
+}
+
+/* FILTER TABS */
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.filter-btn{
+  font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:6px 16px;border-radius:4px;
+  border:1.5px solid var(--rule);background:#fff;color:var(--mute);
+  cursor:pointer;transition:all .15s;
+}
+.filter-btn:hover{border-color:var(--teal);color:var(--teal)}
+.filter-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* PROJECT GRID */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.proj-card{
+  background:#fff;border:1px solid var(--rule);border-radius:12px;
+  overflow:hidden;transition:box-shadow .2s,transform .2s;
+  display:flex;flex-direction:column;
+}
+.proj-card:hover{box-shadow:0 8px 28px rgba(10,124,110,.12);transform:translateY(-3px)}
+.proj-card.hidden{display:none}
+.pc-top{height:4px}
+.pc-body{padding:18px 20px 16px;flex:1;display:flex;flex-direction:column}
+.pc-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.pc-cat{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:3px;color:#fff}
+.pc-year{font-family:var(--fm);font-size:10.5px;color:var(--mute)}
+.pc-title{font-size:13.5px;font-weight:600;line-height:1.45;color:var(--g);margin-bottom:6px}
+.pc-client{font-size:11.5px;color:var(--teal);font-weight:500;margin-bottom:8px}
+.pc-role{font-size:12px;color:var(--mute);line-height:1.55;flex:1;margin-bottom:12px}
+.pc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.pc-tag{font-size:10px;padding:2px 8px;border-radius:3px;background:var(--teal-lt);color:var(--teal);font-weight:500}
+.pc-geo{font-size:10px;padding:2px 8px;border-radius:3px;background:#fef3c7;color:#92400e;font-weight:600}
+
+.cat-coastal{background:#0369a1}.top-coastal{background:#0369a1}
+.cat-flood{background:#0a7c6e}.top-flood{background:#0a7c6e}
+.cat-urban{background:#6d28d9}.top-urban{background:#6d28d9}
+.cat-ifi{background:#b45309}.top-ifi{background:#b45309}
+.cat-intl{background:#be185d}.top-intl{background:#be185d}
+.cat-training{background:#374151}.top-training{background:#374151}
+
+/* GIG MODEL SECTION */
+.gig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gig-card{border:1px solid var(--rule);border-radius:10px;padding:22px 20px;background:#fff;transition:border-color .15s}
+.gig-card:hover{border-color:var(--teal)}
+.gig-title{font-size:13px;font-weight:700;color:var(--g);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.gig-desc{font-size:12px;color:var(--mute);line-height:1.6}
+
+/* GEOGRAPHY */
+.geo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.geo-card{border:1px solid var(--rule);border-radius:8px;padding:15px 15px 13px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.geo-card:hover{border-color:var(--teal);box-shadow:0 2px 12px rgba(10,124,110,.08)}
+.geo-flag{font-size:22px;margin-bottom:7px;display:block}
+.geo-name{font-size:13px;font-weight:600;color:var(--g);margin-bottom:2px}
+.geo-count{font-size:11px;color:var(--mute)}
+.geo-bar{margin-top:8px;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.geo-bar-fill{height:100%;background:var(--teal);border-radius:2px}
+
+/* IFI BAND */
+.ifi-band{
+  background:var(--g);padding:48px;border-radius:14px;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;
+}
+.ifi-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.ifi-heading{font-family:var(--fd);font-size:27px;color:#fff;line-height:1.2;margin-bottom:14px}
+.ifi-desc{font-size:13.5px;color:rgba(255,255,255,.6);line-height:1.75}
+.ifi-right{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ifi-badge{padding:10px 20px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#fff;text-align:center}
+.ifi-badge small{display:block;font-size:10px;font-weight:400;opacity:.65;margin-top:3px}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tool-group{background:var(--sage);border-radius:10px;padding:18px 16px;border:1px solid #d1ede9}
+.tool-group-title{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.tool-list{display:flex;flex-wrap:wrap;gap:5px}
+.tool-chip{font-size:11px;font-weight:500;padding:3px 9px;border-radius:4px;background:#fff;border:1px solid #d1ede9;color:var(--g2)}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--teal) 0%,#065f52 100%);padding:72px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-60px;left:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.05)}
+.cta-section::after{content:'';position:absolute;bottom:-80px;right:-60px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cta-inner{position:relative;z-index:2}
+.cta-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:16px}
+.cta-heading{font-family:var(--fd);font-size:clamp(26px,4vw,42px);color:#fff;line-height:1.15;margin-bottom:18px}
+.cta-sub{font-size:15px;color:rgba(255,255,255,.72);max-width:560px;margin:0 auto 36px;line-height:1.75}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:var(--fb);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:13px 28px;border-radius:6px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-white{background:#fff;color:var(--teal)}.btn-white:hover{background:var(--teal-lt)}
+.btn-outline{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff}.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+/* FOOTER */
+footer{background:var(--g);padding:26px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ft-logo{font-family:var(--fd);font-size:16px;color:#fff}
+.ft-logo span{color:var(--teal);font-style:italic}
+.ft-copy{font-size:12px;color:rgba(255,255,255,.38);letter-spacing:.04em}
+.ft-creds{display:flex;gap:8px;flex-wrap:wrap}
+.ft-tag{font-size:10.5px;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+@media(max-width:900px){
+  .value-strip{grid-template-columns:1fr 1fr}
+  .highlights{grid-template-columns:1fr}
+  .gig-grid{grid-template-columns:1fr}
+  .ifi-band{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .id-nav{display:none}
+  .hero{grid-template-columns:1fr;padding:40px 20px 48px}
+  .hero-right{padding:28px 18px}
+  .section{padding:44px 20px}
+  .value-strip{grid-template-columns:1fr;padding:24px 20px}
+  .clients-band{padding:24px 20px}
+  .cta-section{padding:48px 20px}
+  footer{padding:20px;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="id-bar">
+  <div class="id-logo">Dr. Suresh Babu &nbsp;<span>· Independent Consultant</span></div>
+  <ul class="id-nav">
+    <li><a href="#how">How I Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#geography">Geography</a></li>
+    <li><a href="#ifi">IFI</a></li>
+    <li><a href="#connect">Engage</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Freelance · Independent · Global</div>
+    <h1>Senior Hydrology &amp;<br>Hydraulics &amp;<br>Water Resources <em>Expertise</em><br>On Demand</h1>
+    <div class="gig-badge">Available for Freelance / Independent Consultant Assignments</div>
+    <p class="hero-desc">
+      I partner with international consulting firms, IFI-funded programmes, government agencies, and private sector clients as an independent specialist — bringing 25+ years of senior-level hydrology, hydraulic modelling, water resources, flood risk, and climate adaptation expertise to projects across Asia-Pacific and beyond.
+    </p>
+    <div class="hero-creds">
+      <span class="cred-pill hi">PhD Civil Engineering</span>
+      <span class="cred-pill hi">CEng SG IES (2023-25)</span>
+      <span class="cred-pill">Based in Singapore</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="year-display">
+      <span>2018</span><span class="arrow">&rarr;</span><span class="now">Now</span>
+    </div>
+    <div class="year-sub">Independent Practice</div>
+    <div class="year-stats">
+      <div class="ys-item"><div class="ys-n">30+</div><div class="ys-l">Projects</div></div>
+      <div class="ys-item"><div class="ys-n">11</div><div class="ys-l">Countries</div></div>
+      <div class="ys-item"><div class="ys-n">5</div><div class="ys-l">IFI Funders</div></div>
+      <div class="ys-item"><div class="ys-n">12+</div><div class="ys-l">Firm Partners</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUE PROP STRIP -->
+<div class="value-strip">
+  <div class="vp-item">
+    <span class="vp-icon">🎯</span>
+    <div class="vp-title">Plug-in Senior Expertise</div>
+    <div class="vp-desc">Deployable as International Hydrologist, Hydraulic Modeller, Water Resources, Flood Modelling or DSS Expert within your project team — from bid stage through final reporting</div>
+  </div>
+  <div class="vp-item">
+    <span class="vp-icon">🌏</span>
+    <div class="vp-title">IFI-Ready</div>
+    <div class="vp-desc">Experienced in ADB, AIIB, World Bank, EIB, and UNEP-CTCN project structures, reporting standards, and safeguards requirements</div>
+  </div>
+  <div class="vp-item">
+    <span class="vp-icon">⚡</span>
+    <div class="vp-title">Agile Engagement</div>
+    <div class="vp-desc">Available for short-term expert review assignments, peer review, full project roles, or long-term embedded partnerships — flexible to your needs</div>
+  </div>
+  <div class="vp-item">
+    <span class="vp-icon">📡</span>
+    <div class="vp-title">Knowledge Transfer</div>
+    <div class="vp-desc">Combines technical delivery with structured capacity building — elevating in-country team capability as part of every engagement</div>
+  </div>
+</div>
+
+<!-- CLIENTS BAND -->
+<div class="clients-band">
+  <div class="clients-label">Firms &amp; Agencies I have partnered with</div>
+  <div class="clients-row">
+    <span class="client-chip">Haskoning (Singapore & Vietnam)</span>
+	<span class="client-chip">Nihon Suido Consultants (Singapore)</span>
+    <span class="client-chip">PRIMEX (Philippines)</span>
+    <span class="client-chip">OC Global (Japan)</span>
+    <span class="client-chip">DHI Group (Singapore, Indonesia, India, Denmark)</span>
+	<span class="client-chip">Antea Group (India)</span>
+    <span class="client-chip">DP Architects (Singapore)</span>
+    <span class="client-chip">Geoalliance Consultants (Singapore)</span>
+    <span class="client-chip">GS E&amp;C (Singapore)</span>
+	<span class="client-chip">CKMbT (Singapore)</span>	
+	<span class="client-chip">TEMBUSU Asia (Singapore)</span>
+	<span class="client-chip">PUB (Singapore)</span>
+    <span class="client-chip">HDB (Singapore)</span>
+    <span class="client-chip">LTA (Singapore)</span>
+	<span class="client-chip">MOWRAM (Cambodia)</span>
+	<span class="client-chip">World Bank</span>
+    <span class="client-chip">ADB</span>
+	<span class="client-chip">AIIB</span>
+	<span class="client-chip">EIB</span>
+	<span class="client-chip">UNEP</span>
+  </div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<div class="section">
+  <div class="sec-head">
+    <div class="sec-title">Practice Highlights</div>
+    <div class="sec-rule"></div>
+    <div class="sec-note">2018 – Present</div>
+  </div>
+  <div class="highlights">
+    <div class="hl-card" style="background:linear-gradient(135deg,#0a7c6e,#065f52)">
+      <span class="hl-icon">🌊</span>
+      <div class="hl-num">10+</div>
+      <div class="hl-label">Coastal &amp; Flood Modelling Projects</div>
+      <div class="hl-detail">Coastal protection feasibility studies for Singapore's City-East, North-West, and South-West coasts; 1D-2D inland-coastal coupled flood models; storm surge barrier scenarios</div>
+    </div>
+    <div class="hl-card" style="background:linear-gradient(135deg,#1e40af,#1e3a8a)">
+      <span class="hl-icon">🌏</span>
+      <div class="hl-num">15+</div>
+      <div class="hl-label">International Assignments</div>
+      <div class="hl-detail">ADB, AIIB, World Bank, and EIB funded projects across Cambodia, Vietnam, Indonesia, and India</div>
+    </div>
+    <div class="hl-card" style="background:linear-gradient(135deg,#7c2d92,#5b21b6)">
+      <span class="hl-icon">🏙️</span>
+      <div class="hl-num">8+</div>
+      <div class="hl-label">Singapore Urban Projects</div>
+      <div class="hl-detail">HDB development hydrology, EIA/EIS hydrological studies, EMMP monitoring, canal backwater modelling, PUB drainage improvement, and MRT construction drainage impact assessments</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW I WORK -->
+<div class="section sage" id="how">
+  <div class="sec-head">
+    <div class="sec-title">How I Engage</div>
+    <div class="sec-rule"></div>
+    <div class="sec-note">The gig model in practice</div>
+  </div>
+  <div class="gig-grid">
+    <div class="gig-card">
+      <div class="gig-title"><span>🔧</span> Embedded Project Specialist</div>
+      <div class="gig-desc">Join your project team as a named International Hydrologist or Hydraulic Modeller — contributing to deliverables, attending project meetings, and interfacing directly with clients and IFI project managers. Ideal for ADB / World Bank assignments requiring an international expert.</div>
+    </div>
+    <div class="gig-card">
+      <div class="gig-title"><span>🔍</span> Independent Technical Reviewer</div>
+      <div class="gig-desc">Provide expert peer review of hydrological and hydraulic modelling reports, flood risk assessments, and climate change studies. Fast turnaround, credible sign-off — useful for QA, End-Client submission support, or IFI safeguards review requirements.</div>
+    </div>
+    <div class="gig-card">
+      <div class="gig-title"><span>🎓</span> Capacity Building &amp; Training</div>
+      <div class="gig-desc">Deliver structured training in popular modelling softwares (MIKE, HEC, and others), and Hydrological analysis to in-country government teams or project staff. Combines technical delivery with knowledge transfer — a standard component of IFI-funded programme design.</div>
+    </div>
+    <div class="gig-card">
+      <div class="gig-title"><span>📐</span> Modelling &amp; Analysis Support</div>
+      <div class="gig-desc">Provide specific modelling outputs — flood maps, IDF curves, design hyetographs, frequency analyses, or hydrodynamic simulations — as a sub-deliverable to your team. Works well for firms that need specialist outputs without a full-time hire.</div>
+    </div>
+    <div class="gig-card">
+      <div class="gig-title"><span>📋</span> Bid &amp; Proposal Support</div>
+      <div class="gig-desc">Named CV contributor and technical approach writer for ADB, World Bank, or bilateral tender submissions. Strengthens the technical water and flood modelling component of proposals, particularly for hydrology, hydraulics, and climate adaptation workstreams.</div>
+    </div>
+    <div class="gig-card">
+      <div class="gig-title"><span>🌱</span> Climate Adaptation Advisory</div>
+      <div class="gig-desc">Strategic advisory on climate change impact on water infrastructure — sea level rise, design flood revision under SSP scenarios, coastal vulnerability, and WSUD / NbS integration. Supports feasibility, masterplanning, and EIA stages of development projects.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="sec-head">
+    <div class="sec-title">Selected Projects</div>
+    <div class="sec-rule"></div>
+    <div class="sec-note">2018 – Present · Click to filter</div>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterProj('all',this)">All</button>
+    <button class="filter-btn" onclick="filterProj('coastal',this)">Coastal &amp; Flood</button>
+    <button class="filter-btn" onclick="filterProj('urban',this)">Singapore Urban</button>
+    <button class="filter-btn" onclick="filterProj('ifi',this)">IFI Programmes</button>
+    <button class="filter-btn" onclick="filterProj('intl',this)">International</button>
+    <button class="filter-btn" onclick="filterProj('training',this)">Training &amp; Review</button>
+  </div>
+
+  <div class="proj-grid" id="projGrid">
+
+    <!-- COASTAL -->
+    <div class="proj-card" data-cat="coastal urban">
+      <div class="pc-top top-coastal"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-coastal">Coastal Protection</span><span class="pc-year">2023–2025</span></div>
+        <div class="pc-title">Coastal Barriers Feasibility — South-West Coast of Singapore</div>
+        <div class="pc-client">PUB · via Haskoning</div>
+        <div class="pc-role">Freelance Consultant — 1D-2D coastal and inland flood modelling in MIKE FLOOD for storm surge barrier scenarios; model calibration, validation, and PUB reporting</div>
+        <div class="pc-tags"><span class="pc-tag">MIKE FLOOD</span><span class="pc-tag">Storm Surge Barriers</span><span class="pc-tag">1D-2D Coupled</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="coastal urban">
+      <div class="pc-top top-coastal"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-coastal">Coastal Adaptation</span><span class="pc-year">2023–2025</span></div>
+        <div class="pc-title">Climate Change Adaptation Study — North-West Coast of Singapore</div>
+        <div class="pc-client">PUB · via Haskoning</div>
+        <div class="pc-role">Freelance Consultant — 1D-2D coastal and inland flood model setup, calibration, validation in MIKE 1D/2D; expert advisory; guidance of junior modellers</div>
+        <div class="pc-tags"><span class="pc-tag">MIKE 1D/2D</span><span class="pc-tag">Coastal Adaptation</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="coastal urban">
+      <div class="pc-top top-coastal"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-coastal">Coastal Flood</span><span class="pc-year">2022–2023</span></div>
+        <div class="pc-title">City-East Coast — 1D-2D Inland Flood Modelling</div>
+        <div class="pc-client">PUB · via Haskoning</div>
+        <div class="pc-role">Freelance Consultant — SOBEK 1D-2D model setup for coastal-inland flood protection feasibility; calibration, validation, junior modeller guidance</div>
+        <div class="pc-tags"><span class="pc-tag">SOBEK</span><span class="pc-tag">City-East Coast</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="coastal urban">
+      <div class="pc-top top-flood"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-flood">Canal Hydraulics</span><span class="pc-year">2022–2025</span></div>
+        <div class="pc-title">Hydraulic Backwater Analysis — Bedok Canal (MRT TEL T301)</div>
+        <div class="pc-client">PUB / LTA · via GS E&amp;C · Sub-consultant</div>
+        <div class="pc-role">Freelance Hydraulic Specialist — 1D HEC-RAS modelling for temporary cantilever frame over Bedok Canal; backwater impact analysis; PUB submission report</div>
+        <div class="pc-tags"><span class="pc-tag">HEC-RAS</span><span class="pc-tag">Backwater</span><span class="pc-tag">MRT TEL</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="coastal urban">
+      <div class="pc-top top-flood"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-flood">Canal Hydraulics</span><span class="pc-year">2021–2022</span></div>
+        <div class="pc-title">Bukit Timah Canal — Hydraulic Modelling for ERSS Installation</div>
+        <div class="pc-client">PUB · via Geoalliance · Sub-consultant</div>
+        <div class="pc-role">Freelance Hydraulic Specialist — HEC-RAS 1D backwater modelling for ERSS strut installation; construction-phase flood risk analysis for drainage improvement works</div>
+        <div class="pc-tags"><span class="pc-tag">HEC-RAS</span><span class="pc-tag">ERSS</span><span class="pc-tag">Bukit Timah Canal</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="coastal urban">
+      <div class="pc-top top-flood"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-flood">Drainage Hydraulics</span><span class="pc-year">2020–2023</span></div>
+        <div class="pc-title">West Coast Road Outlet Drain No. 6 — Drainage Improvement</div>
+        <div class="pc-client">PUB · via CKMbT · Sub-consultant</div>
+        <div class="pc-role">Freelance Hydraulic Modeller — 1D hydrodynamic modelling for staged drainage improvement; construction-phase flood risk assessment</div>
+        <div class="pc-tags"><span class="pc-tag">1D Hydrodynamics</span><span class="pc-tag">Drainage</span><span class="pc-tag">Construction Risk</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <!-- URBAN / HDB -->
+    <div class="proj-card" data-cat="urban">
+      <div class="pc-top top-urban"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-urban">EIS Hydrology</span><span class="pc-year">2022–2023</span></div>
+        <div class="pc-title">HDB Development (Northern) — Hydrological Study, Sg. China Stream</div>
+        <div class="pc-client">HDB · via TEMBUSU Asia · Sub-consultant</div>
+        <div class="pc-role">Freelance Hydrologist — 1D and 2D hydrodynamic modelling for baseline and proposed designs including natural stream Sg. China; flood mitigation proposals</div>
+        <div class="pc-tags"><span class="pc-tag">1D/2D Modelling</span><span class="pc-tag">Natural Stream</span><span class="pc-tag">EIS</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="urban">
+      <div class="pc-top top-urban"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-urban">EIA Hydrology</span><span class="pc-year">2022</span></div>
+        <div class="pc-title">EIA Hydrology — Dover East, Dover Forest (HDB)</div>
+        <div class="pc-client">HDB · via TEMBUSU Asia · Sub-consultant</div>
+        <div class="pc-role">Freelance Hydrologist — Hydrological parameter identification for natural earthen stream; baseline conditions; stream sustainability recommendations under proposed development</div>
+        <div class="pc-tags"><span class="pc-tag">EIA</span><span class="pc-tag">Dover Forest</span><span class="pc-tag">Natural Stream</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="urban">
+      <div class="pc-top top-urban"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-urban">EMMP</span><span class="pc-year">2023–2024</span></div>
+        <div class="pc-title">EMMP — Hydrology &amp; Groundwater Study, Telok Blangah (HDB)</div>
+        <div class="pc-client">HDB · via TEMBUSU Asia · Sub-consultant</div>
+        <div class="pc-role">Freelance Hydrologist — Hydrology, hydraulic modelling, and groundwater analysis for natural stream within HDB development; mitigation measure recommendations</div>
+        <div class="pc-tags"><span class="pc-tag">EMMP</span><span class="pc-tag">Groundwater</span><span class="pc-tag">Telok Blangah</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="urban">
+      <div class="pc-top top-urban"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-urban">EMMP</span><span class="pc-year">2023</span></div>
+        <div class="pc-title">EMMP &amp; Hydrological Study — HDB Public Housing, Ulu Pandan</div>
+        <div class="pc-client">HDB · via TEMBUSU Asia · Sub-consultant</div>
+        <div class="pc-role">Freelance Hydrologist — Hydrological parameters and groundwater levels for natural earthen stream; baseline conditions; stream sustainability recommendations</div>
+        <div class="pc-tags"><span class="pc-tag">EMMP</span><span class="pc-tag">Ulu Pandan</span><span class="pc-tag">Groundwater</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="urban">
+      <div class="pc-top top-urban"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-urban">Risk Analytics</span><span class="pc-year">2020–2021</span></div>
+        <div class="pc-title">Large Mains Risk Analytics &amp; Pipeline Prioritisation (PUB)</div>
+        <div class="pc-client">PUB · via Nihon Suido · Project Engineer</div>
+        <div class="pc-role">Freelance Consultant — Probability of failure analysis for large main pipes across Singapore water supply network; prioritisation plan for condition assessment</div>
+        <div class="pc-tags"><span class="pc-tag">Risk Analytics</span><span class="pc-tag">Water Mains</span><span class="pc-tag">Condition Assessment</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <!-- IFI / INTL -->
+    <div class="proj-card" data-cat="ifi intl">
+      <div class="pc-top top-ifi"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-ifi">ADB / AIIB</span><span class="pc-year">2025–2027</span></div>
+        <div class="pc-title">IWRM-DED Phase 2 — Kbal Hong &amp; Kanghot, Flood Mitigation Subprojects</div>
+        <div class="pc-client">PRIMEX Philippines / MOWRAM · Cambodia</div>
+        <div class="pc-role">International Hydrologist (Freelance) — HEC-HMS / HEC-RAS 1D &amp; 2D / HEC-ResSim; detailed engineering design; Hydrology Report</div>
+        <div class="pc-tags"><span class="pc-tag">SWAT</span><span class="pc-tag">HEC-RAS 1D &amp; 2D</span><span class="pc-tag">HEC-ResSim</span><span class="pc-tag">ADB</span><span class="pc-geo">🇰🇭 Cambodia</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="ifi intl">
+      <div class="pc-top top-ifi"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-ifi">ADB / AIIB</span><span class="pc-year">2024–2025</span></div>
+        <div class="pc-title">IWRM-DED Phase 1 — Kbal Hong Irrigation System, Pursat Province</div>
+        <div class="pc-client">PRIMEX Philippines / MOWRAM · Cambodia</div>
+        <div class="pc-role">International Hydrologist (Freelance) — SWAT / HEC-HMS / HEC-RAS 1D; climate change flood behaviour; international tender package preparation</div>
+        <div class="pc-tags"><span class="pc-tag">SWAT</span><span class="pc-tag">HEC-HMS</span><span class="pc-tag">HEC-RAS 1D</span><span class="pc-tag">Climate Change</span><span class="pc-geo">🇰🇭 Cambodia</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="ifi intl">
+      <div class="pc-top top-ifi"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-ifi">EIB</span><span class="pc-year">2023–2026</span></div>
+        <div class="pc-title">Irrigated Agriculture Improvement Project (IAIP-PMIC-2)</div>
+        <div class="pc-client">OC Global / PRIMEX / MOWRAM · Cambodia</div>
+        <div class="pc-role">International Hydrologist (Freelance) — Water availability; climate change vulnerability; reservoir and distribution design optimising O&amp;M and resilience</div>
+        <div class="pc-tags"><span class="pc-tag">Water Availability</span><span class="pc-tag">Reservoir Design</span><span class="pc-tag">EIB</span><span class="pc-geo">🇰🇭 Cambodia</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="ifi intl">
+      <div class="pc-top top-ifi"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-ifi">World Bank</span><span class="pc-year">2018–2020</span></div>
+        <div class="pc-title">Decision Support System — Sesan &amp; Srepok River Basins</div>
+        <div class="pc-client">Haskoning / VNMC · Vietnam</div>
+        <div class="pc-role">Senior MIKE DSS Expert (Freelance) — MIKE Operations DSS design; SWAT + MIKE Hydro River + MIKE Hydro Basin integration; sediment transport; capacity building</div>
+        <div class="pc-tags"><span class="pc-tag">MIKE Operations</span><span class="pc-tag">SWAT</span><span class="pc-tag">DSS</span><span class="pc-geo">🇻🇳 Vietnam</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="ifi intl">
+      <div class="pc-top top-ifi"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-ifi">ADB</span><span class="pc-year">2018–2020</span></div>
+        <div class="pc-title">Climate Adaptation — Vennar Subbasin, Cauvery Delta (CAVSCDP)</div>
+        <div class="pc-client">Unihorn India / Antea Group / WRD-PWD · India</div>
+        <div class="pc-role">Hydraulic Modeller (Freelance) — HEC-RAS and TELEMAC-2D for Cauvery system; flood maps; on-the-job training for WRD hydraulic modellers</div>
+        <div class="pc-tags"><span class="pc-tag">HEC-RAS</span><span class="pc-tag">TELEMAC-2D</span><span class="pc-tag">ADB</span><span class="pc-geo">🇮🇳 India</span></div>
+      </div>
+    </div>
+
+    <!-- INTL -->
+    <div class="proj-card" data-cat="intl">
+      <div class="pc-top top-intl"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-intl">Private</span><span class="pc-year">2019–2020</span></div>
+        <div class="pc-title">Peatland Hydrological Modelling — Canal Blocking &amp; Restoration (BRG)</div>
+        <div class="pc-client">DHI Group · Indonesia</div>
+        <div class="pc-role">Freelance Peatland Hydrologist — MIKE SHE + MIKE Hydro River for peatland restoration; canal blocking and backfilling scenario assessment for BRG / World Resources Institute</div>
+        <div class="pc-tags"><span class="pc-tag">MIKE SHE</span><span class="pc-tag">Peatland</span><span class="pc-tag">Canal Restoration</span><span class="pc-geo">🇮🇩 Indonesia</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="intl">
+      <div class="pc-top top-intl"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-intl">Private</span><span class="pc-year">2021–2023</span></div>
+        <div class="pc-title">Suoi Ho Park — Hydrology, Hydraulics &amp; WSUD Design, Sapa District</div>
+        <div class="pc-client">DP Architects Pte Ltd · Vietnam</div>
+        <div class="pc-role">Freelance Hydrology &amp; Hydraulic Specialist — Terrain analysis; WSUD and NbS element design; pond, control structure, and flood mitigation design for tourist destination park</div>
+        <div class="pc-tags"><span class="pc-tag">WSUD / NbS</span><span class="pc-tag">Pond Design</span><span class="pc-tag">Flood Mitigation</span><span class="pc-geo">🇻🇳 Vietnam</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="intl">
+      <div class="pc-top top-intl"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-intl">Review</span><span class="pc-year">2022–2023</span></div>
+        <div class="pc-title">MetOcean &amp; Hydrodynamic Review — Canopy Sands Coastal Reclamation</div>
+        <div class="pc-client">Geoalliance Consultants · Cambodia</div>
+        <div class="pc-role">Freelance Expert Reviewer — Independent review of metocean and hydrodynamic modelling for coastal reclamation; oceanographic assessment for resort and artificial beach development</div>
+        <div class="pc-tags"><span class="pc-tag">MetOcean</span><span class="pc-tag">Coastal Reclamation</span><span class="pc-tag">Expert Review</span><span class="pc-geo">🇰🇭 Cambodia</span></div>
+      </div>
+    </div>
+
+    <!-- TRAINING -->
+    <div class="proj-card" data-cat="training">
+      <div class="pc-top top-training"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-training">Academia</span><span class="pc-year">2020–2021</span></div>
+        <div class="pc-title">Adjunct Lecturer — Hydrology &amp; Water Resources Engineering</div>
+        <div class="pc-client">University of Newcastle Australia · Singapore Campus</div>
+        <div class="pc-role">Teaching hydrology, hydraulics, and stormwater management; curriculum development; industry project supervision for engineering undergraduates</div>
+        <div class="pc-tags"><span class="pc-tag">Hydrology & Hydraulics</span><span class="pc-tag">Stormwater</span><span class="pc-tag">University Teaching</span><span class="pc-geo">🇸🇬 Singapore</span></div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="training intl">
+      <div class="pc-top top-training"></div>
+      <div class="pc-body">
+        <div class="pc-meta"><span class="pc-cat cat-training">Capacity Building</span><span class="pc-year">2018–Present</span></div>
+        <div class="pc-title">Hydrology &amp; Flood Modelling Training — Government Engineers</div>
+        <div class="pc-client">MOWRAM Cambodia · Regional IFI Programmes</div>
+        <div class="pc-role">Freelance Lead Trainer — HEC-HMS, HEC-RAS 1D-2D, IDF/DDF analysis, and MIKE suite training; structured knowledge transfer to government hydrologists in Southeast Asia</div>
+        <div class="pc-tags"><span class="pc-tag">HEC-HMS</span><span class="pc-tag">HEC-RAS</span><span class="pc-tag">IDF Analysis</span><span class="pc-tag">Knowledge Transfer</span><span class="pc-geo">🌏 Regional</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GEOGRAPHY -->
+<div class="section sage" id="geography">
+  <div class="sec-head">
+    <div class="sec-title">Global Reach</div>
+    <div class="sec-rule"></div>
+    <div class="sec-note">2018 – Present</div>
+  </div>
+  <div class="geo-grid">
+    <div class="geo-card"><span class="geo-flag">🇸🇬</span><div class="geo-name">Singapore</div><div class="geo-count">15+ projects · Resident base</div><div class="geo-bar"><div class="geo-bar-fill" style="width:100%"></div></div></div>
+    <div class="geo-card"><span class="geo-flag">🇰🇭</span><div class="geo-name">Cambodia</div><div class="geo-count">4 projects · ADB / AIIB / EIB</div><div class="geo-bar"><div class="geo-bar-fill" style="width:78%"></div></div></div>
+    <div class="geo-card"><span class="geo-flag">🇻🇳</span><div class="geo-name">Vietnam</div><div class="geo-count">3 projects · WB / Private</div><div class="geo-bar"><div class="geo-bar-fill" style="width:55%"></div></div></div>
+    <div class="geo-card"><span class="geo-flag">🇮🇩</span><div class="geo-name">Indonesia</div><div class="geo-count">3 projects · UNEP / Private</div><div class="geo-bar"><div class="geo-bar-fill" style="width:55%"></div></div></div>
+    <div class="geo-card"><span class="geo-flag">🇮🇳</span><div class="geo-name">India</div><div class="geo-count">2 projects · ADB / WB</div><div class="geo-bar"><div class="geo-bar-fill" style="width:38%"></div></div></div>
+    </div>
+</div>
+
+<!-- IFI -->
+<div class="section" id="ifi">
+  <div class="ifi-band">
+    <div class="ifi-left">
+      <div class="ifi-eyebrow">Development Finance Expertise</div>
+      <div class="ifi-heading">IFI-Funded Programme Experience</div>
+      <div class="ifi-desc">A significant share of independent work since 2018 has been delivered within IFI-funded development programmes — operating as freelance International Hydrologist or Hydraulic Modelling Specialist within ADB, AIIB, World Bank, EIB, and UNEP-CTCN project structures. Experienced in IFI reporting standards, safeguards requirements, and the unique demands of multi-country development assignments.</div>
+    </div>
+    <div class="ifi-right">
+      <div class="ifi-badge" style="background:#004990">ADB<small>Asian Dev. Bank</small></div>
+      <div class="ifi-badge" style="background:#003f7f">AIIB<small>Asian Infra. Inv. Bank</small></div>
+      <div class="ifi-badge" style="background:#1a6fa3">World Bank<small>World Bank Group</small></div>
+      <div class="ifi-badge" style="background:#003399">EIB<small>European Inv. Bank</small></div>
+      <div class="ifi-badge" style="background:#006633">UNEP-CTCN<small>UN Climate Tech Centre</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="section sage">
+  <div class="sec-head">
+    <div class="sec-title">Technical Toolkit</div>
+    <div class="sec-rule"></div>
+    <div class="sec-note">Active tools in independent practice</div>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-group">
+      <div class="tool-group-title">Rainfall-Runoff &amp; Hydrology</div>
+      <div class="tool-list"><span class="tool-chip">HEC-HMS</span><span class="tool-chip">SWAT</span><span class="tool-chip">MIKE+</span><span class="tool-chip">SCS-CN</span><span class="tool-chip">IDF/DDF Analysis</span></div>
+    </div>
+    <div class="tool-group">
+      <div class="tool-group-title">1D/2D Hydraulic Modelling</div>
+      <div class="tool-list"><span class="tool-chip">HEC-RAS 1D/2D</span><span class="tool-chip">MIKE+(River/Urban/Flood/MIKE 21)</span><span class="tool-chip">SWMM</span><span class="tool-chip">SOBEK</span></div>
+    </div>
+    <div class="tool-group">
+      <div class="tool-group-title">Integrated &amp; Coastal</div>
+      <div class="tool-list"><span class="tool-chip">MIKE SHE</span><span class="tool-chip">MIKE+</span><span class="tool-chip">MIKE Urban</span><span class="tool-chip">HEC-ResSim</span><span class="tool-chip">Delft3D</span><span class="tool-chip">FEFLOW</span></div>
+    </div>
+    <div class="tool-group">
+      <div class="tool-group-title">GIS, DSS &amp; Analytics</div>
+      <div class="tool-list"><span class="tool-chip">ArcGIS</span><span class="tool-chip">QGIS</span><span class="tool-chip">MIKE Operations</span><span class="tool-chip">Python</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="connect">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Open to Freelance &amp; Independent Assignments</div>
+    <div class="cta-heading">Let&rsquo;s Work Together on<br>Water &amp; Climate Resilience</div>
+    <p class="cta-sub">Available to partner with international consulting firms, IFI project teams, government agencies, and private sector clients as a freelance specialist — in flood risk, hydrology, coastal adaptation, and water resources, anywhere in Asia-Pacific.</p>
+    <div class="cta-btns">
+      <a href="https://www.linkedin.com/in/dr-suresh-babu-parasuraman/" class="btn btn-white">&#128100; Connect on LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-logo">Dr. Parasuraman Suresh Babu &nbsp;<span>· Independent Consultant</span></div>
+  <div class="ft-creds">
+    <span class="ft-tag">PhD Civil Engineering</span>
+    <span class="ft-tag">CEng SG IES (2023-25)</span>
+    <span class="ft-tag">Singapore</span>
+    <span class="ft-tag">2018 – Present</span>
+  </div>
+  <div class="ft-copy">Freelance &middot; Global &middot; On Demand</div>
+</footer>
+
+<script>
+function filterProj(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(card => {
+    const cats = card.dataset.cat || '';
+    if (cat === 'all' || cats.includes(cat)) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>
